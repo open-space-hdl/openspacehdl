@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "open-space-hdl/open-space-hdl.github.io",
-    "commit": "60dee6c6a50f8c8f502f3b1d89306692ac662e79"
+    "commit": "042ff419011fb5b7648924f148b8521c14ff15e0"
   },
   "site": "https://openspacehdl.org",
   "github": "https://github.com/open-space-hdl",
@@ -14,7 +14,7 @@
     {
       "id": "processing-modules",
       "title": "Processing Modules",
-      "summary": "Cores that process payload data on board, such as image compression and encryption."
+      "summary": "Cores that process payload data on board, such as image processing, image compression and encryption."
     },
     {
       "id": "system-infrastructure",
@@ -124,6 +124,22 @@
       "summary": "Authenticated encryption and decryption of real-time data streams with AES-GCM, key table and IV generation.",
       "public": true,
       "repo": "opencrypto",
+      "docs": true,
+      "trl": 3,
+      "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
+    },
+    {
+      "name": "OpenISP",
+      "group": "processing-modules",
+      "tagline": [
+        "Region of interest",
+        "2D window filters",
+        "Binning",
+        "Pixel replacement"
+      ],
+      "summary": "Image signal processing for spacecraft imagers with region of interest, pixel operations, window filters, binning and pixel replacement.",
+      "public": true,
+      "repo": "openisp",
       "docs": true,
       "trl": 3,
       "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."

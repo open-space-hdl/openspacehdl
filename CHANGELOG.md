@@ -12,6 +12,11 @@ All notable changes of the package. Versions follow [semantic versioning](https:
   upload carries a digital attestation (PEP 740). A test keeps it the only workflow that can request an OIDC token,
   without a checkout in its publishing job and with every action pinned to a commit (release checklist, section 5).
 
+### Changed
+
+- `openspacehdl info` lists OpenISP: the family data come from website commit 042ff41, which adds the OpenISP card
+  to the processing modules.
+
 ## 0.2.1 - 2026-11-25
 
 A hotfix release: the package carries reference-systems v0.3.1 in place of v0.3.0. Every other pin is that of 0.2.0:
