@@ -14,8 +14,17 @@ All notable changes of the package. Versions follow [semantic versioning](https:
 
 ### Changed
 
-- `openspacehdl info` lists OpenISP: the family data come from website commit 042ff41, which adds the OpenISP card
-  to the processing modules.
+- The lock takes the website commit e7fc648 with the catalog b671a0965484 (Composer generator 0.11.3-beta), which
+  pins the first releases at TRL 4: OpenFibre v1.0.0 (was v0.1.5), OpenRMAP v1.0.0 (was v0.1.2), OpenSPP v1.0.0 (was
+  v0.2.1) and OpenCompact v1.0.0 (was v0.3.2). Their HDL is that of the previous releases; the changes are in their
+  documents (TRL 4 statement). OpenWire v0.1.1, OpenCrypto v0.1.1, Open Logic FT 4.8.0-ft.2 and UVVM are unchanged.
+- reference-systems v0.4.0 (was v0.3.1): the hardware test report of spfi_compress (the TRL 4 evidence of the cores
+  in the system), the link and error test cases of spfi_compress in spfi_encrypt and spfi_compress_encrypt
+  (TC-RS-HW-11 to 17, in spfi_encrypt also TC-RS-HW-08 and 09), the split check of TC-RS-HW-12 and the systems on
+  the 1.0.0 cores. The HDL that the build reads is that of v0.3.0 apart from comment lines: a device image of
+  spfi_compress built from 0.2.x serves 0.3.0.
+- `openspacehdl info` lists OpenISP and shows the TRL 4 status of OpenFibre, OpenRMAP, OpenSPP, OpenCompact and
+  Open Logic FT: the family data come from website commit e7fc648.
 
 ## 0.2.1 - 2026-11-25
 

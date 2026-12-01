@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "open-space-hdl/open-space-hdl.github.io",
-    "commit": "042ff419011fb5b7648924f148b8521c14ff15e0"
+    "commit": "e7fc6483266dbcfce080461ac89571128a43c33e"
   },
   "site": "https://openspacehdl.org",
   "github": "https://github.com/open-space-hdl",
@@ -51,8 +51,8 @@
       "public": true,
       "repo": "openfibre",
       "docs": true,
-      "trl": 3,
-      "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
+      "trl": 4,
+      "trl_status": "Tested on hardware in the laboratory in a reference system (4 lanes, 2 virtual channels at 6.25 Gbit/s per lane, Versal GTY adapter); other configurations verified by simulation. No flight heritage."
     },
     {
       "name": "OpenRMAP",
@@ -64,8 +64,8 @@
       "public": true,
       "repo": "openrmap",
       "docs": true,
-      "trl": 3,
-      "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
+      "trl": 4,
+      "trl_status": "Tested on hardware in the laboratory in a reference system (RMAP Target); other functions verified by simulation. No flight heritage."
     },
     {
       "name": "OpenSPP",
@@ -77,8 +77,8 @@
       "public": true,
       "repo": "openspp",
       "docs": true,
-      "trl": 3,
-      "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
+      "trl": 4,
+      "trl_status": "Tested on hardware in the laboratory in a reference system (Octet String Service with CPTP); other functions verified by simulation. No flight heritage."
     },
     {
       "name": "OpenCAN",
@@ -112,8 +112,8 @@
       "public": true,
       "repo": "opencompact",
       "docs": true,
-      "trl": 3,
-      "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
+      "trl": 4,
+      "trl_status": "Tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); other configurations verified by simulation. No flight heritage."
     },
     {
       "name": "OpenCrypto",
@@ -171,8 +171,8 @@
       "public": true,
       "repo": "open-logic-ft",
       "docs": true,
-      "trl": 3,
-      "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
+      "trl": 4,
+      "trl_status": "Tested on hardware in the laboratory in a reference system (the ft entities and functions it exercised); other entities and functions verified by simulation. No flight heritage."
     }
   ]
 }
