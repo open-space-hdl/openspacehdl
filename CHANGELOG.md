@@ -2,7 +2,7 @@
 
 All notable changes of the package. Versions follow [semantic versioning](https://semver.org).
 
-## 0.3.0 - 2026-12-01
+## 0.3.0 - 2026-12-02
 
 The package carries the first releases of the family at TRL 4, OpenFibre, OpenRMAP, OpenSPP and OpenCompact v1.0.0,
 and reference-systems v0.4.0 with the hardware test report of spfi_compress. It is the first version that the
