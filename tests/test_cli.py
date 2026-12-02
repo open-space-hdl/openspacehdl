@@ -1,5 +1,6 @@
 """Tests of the command line: --version and info."""
 
+import dataclasses
 import json
 import re
 import subprocess
@@ -8,7 +9,7 @@ from importlib import resources
 
 import pytest
 
-from openspacehdl import __version__
+from openspacehdl import __version__, cli
 from openspacehdl.cli import main
 from openspacehdl.family import Family, Group, Project, load
 
@@ -19,9 +20,9 @@ def data() -> dict:
     return json.loads(resources.files("openspacehdl").joinpath("data/family.json").read_text(encoding="utf-8"))
 
 
-def blocks(text: str) -> dict[str, str]:
+def blocks(text: str, names: list[str] | None = None) -> dict[str, str]:
     """The text of each project in the output of info, keyed by its name."""
-    names = [p["name"] for p in data()["projects"]]
+    names = names or [p["name"] for p in data()["projects"]]
     found = {}
     for block in text.split("\n\n"):
         first = block.splitlines()[0].strip()
@@ -93,13 +94,22 @@ def test_public_projects_show_trl_and_links(capsys):
             assert f"TRL {p['trl']}" in b.splitlines()[0]
 
 
-def test_coming_soon_projects_have_no_links_and_no_trl(capsys):
+def with_coming_soon_card(family: Family) -> Family:
+    """The family with one more card that is not public yet, as the website shows a new core before its release."""
+    card = Project(name="Example Bus", group=family.groups[0].id, tagline=("Example standard",),
+                   summary="A core that is not public yet.", public=False)
+    return dataclasses.replace(family, projects=family.projects + (card,))
+
+
+def test_coming_soon_projects_have_no_links_and_no_trl(capsys, monkeypatch):
+    # every card of the family data may be public; a card that is not public yet is added to the real data
+    monkeypatch.setattr(cli, "load", lambda: with_coming_soon_card(load()))
     main(["info"])
-    out = blocks(capsys.readouterr().out)
-    hidden = [p for p in data()["projects"] if not p["public"]]
-    assert hidden, "the data has no Coming soon card to test"
+    out = blocks(capsys.readouterr().out, [p.name for p in cli.load().projects])
+    hidden = [p for p in cli.load().projects if not p.public]
+    assert [p.name for p in hidden][-1] == "Example Bus"
     for p in hidden:
-        b = out[p["name"]]
+        b = out[p.name]
         assert "Coming soon" in b.splitlines()[0]
         assert not URL.search(b)
         assert "TRL" not in b

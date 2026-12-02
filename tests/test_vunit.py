@@ -1,12 +1,13 @@
 """Tests of add_core and add_uvvm against a recording stand-in for the VUnit object and an installed snapshot."""
 
+import dataclasses
 import hashlib
 from pathlib import Path
 
 import pytest
 
 import openspacehdl as osh
-from openspacehdl import lock, vunit
+from openspacehdl import family, lock, vunit
 
 
 class Source:
@@ -166,8 +167,18 @@ def test_an_unknown_core(inst):
         osh.add_core(FakeVUnit(), "nosuchcore")
 
 
-def test_a_core_that_is_coming_soon(inst):
-    with pytest.raises(osh.UnknownCoreError, match="Open1553 is not released yet"):
+def test_a_core_that_is_coming_soon(inst, monkeypatch):
+    # a card that is not public yet, added to the real family data (every card there may be public)
+    real = family.load()
+    card = family.Project(name="Example Bus", group=real.groups[0].id, tagline=(), summary="", public=False)
+    monkeypatch.setattr(family, "load", lambda: dataclasses.replace(real, projects=real.projects + (card,)))
+    with pytest.raises(osh.UnknownCoreError, match="Example Bus is not released yet"):
+        osh.add_core(FakeVUnit(), "example-bus")
+
+
+def test_a_public_core_that_the_package_does_not_carry(inst):
+    # Open1553 is public, but the Composer catalog of this version has no release of it
+    with pytest.raises(osh.UnknownCoreError, match="Open1553 is not in openspacehdl"):
         osh.add_core(FakeVUnit(), "open1553")
 
 

@@ -2,6 +2,13 @@
 
 All notable changes of the package. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Changed
+
+- `openspacehdl info` shows Open1553 as public at TRL 3 with its documentation: the family data come from website
+  commit efec25c, which makes the Open1553 card public.
+
 ## 0.3.0 - 2026-12-02
 
 The package carries the first releases of the family at TRL 4, OpenFibre, OpenRMAP, OpenSPP and OpenCompact v1.0.0,
