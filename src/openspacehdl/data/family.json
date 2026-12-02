@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "open-space-hdl/open-space-hdl.github.io",
-    "commit": "e7fc6483266dbcfce080461ac89571128a43c33e"
+    "commit": "efec25cd0b96cea8cbac1968bb5525f6fe02ae55"
   },
   "site": "https://openspacehdl.org",
   "github": "https://github.com/open-space-hdl",
@@ -100,7 +100,11 @@
         "ECSS-E-ST-50-13C"
       ],
       "summary": "Bus controller, remote terminal and bus monitor for the dual-redundant 1553 data bus, with the Manchester II codec in the core.",
-      "public": false
+      "public": true,
+      "repo": "open1553",
+      "docs": true,
+      "trl": 3,
+      "trl_status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
     },
     {
       "name": "OpenCompact",
