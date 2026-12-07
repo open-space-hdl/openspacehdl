@@ -224,7 +224,7 @@ jobs:
       - name: Set up GHDL
         uses: ghdl/setup-ghdl@v1
         with:
-          version: latest
+          version: v6.0.0
           backend: mcode
       - name: Bench components
         run: python tests/hdl/run.py -p 4 --xunit-xml results.xml --no-color
@@ -265,7 +265,7 @@ jobs:
       - name: Set up GHDL
         uses: ghdl/setup-ghdl@v1
         with:
-          version: latest
+          version: v6.0.0
           backend: mcode
       - name: Website at the commit of the lock
         run: |
